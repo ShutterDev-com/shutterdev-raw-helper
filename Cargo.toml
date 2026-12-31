@@ -1,0 +1,76 @@
+# shutterdev-raw-helper - reads camera RAW files for other programs.
+#
+# A project of its own: its own workspace, its own Cargo.lock, its own
+# licence (LGPL-2.1-only, the file LICENSE). It is NOT a member of the
+# Memora HDR workspace beside it; the programs that use it only start it
+# and talk to it (INTERFACE.md). Build: see README.md.
+
+[package]
+name = "shutterdev-raw-helper"
+version = "0.2.0"
+edition = "2021"
+rust-version = "1.89"
+license = "LGPL-2.1-only"
+description = "Reads camera RAW files with rawler for another program and gives back RAW data only (INTERFACE.md)."
+authors = ["ShutterDev"]
+# Published by the owner later, on its own (row H41); never by accident.
+publish = false
+
+[[bin]]
+name = "shutterdev-raw-helper"
+path = "src/main.rs"
+
+# Memora HDR row H47: rawler 0.8.0 is always inside (it develops pictures
+# whose colour pattern is not 2 x 2 - X-Trans - with the right colours, and
+# reads files rawler 0.7.2 does not know). The one build option left, OFF by
+# default, adds rawloader for the programs that ask for it by name - the
+# other kind of the helper:
+#   cargo build --release --locked --features rawloader
+#
+# The lines between "# BEGIN rawloader" and "# END rawloader" are taken out
+# of the source ZIP of the standard kind (Memora HDR's
+# installer\helper-source.ps1), so that ZIP and its Cargo.lock hold only
+# what is inside that kind.
+[features]
+default = []
+# BEGIN rawloader
+# rawloader 0.37.1, asked with `decoder=rawloader` (open, sensor, camera).
+rawloader = ["dep:rawloader"]
+# END rawloader
+
+[dependencies]
+# The RAW decoder, unchanged. Pinned exactly: the same version gives the
+# same pixels. Licence LGPL-2.1.
+rawler = "=0.7.2"
+# The next rawler under a name of its own, so both versions stand side by
+# side (`decoder=rawler08`; row H47: always inside, needs Rust 1.89).
+# Licence LGPL-2.1.
+rawler08 = { package = "rawler", version = "=0.8.0" }
+# BEGIN rawloader
+# Build option `rawloader`. Licence LGPL-2.1.
+rawloader = { version = "=0.37.1", optional = true }
+# END rawloader
+# Only to name the picture type rawler hands back for the stored preview -
+# the same `image` 0.25 rawler itself brings, no new package.
+image = { version = "0.25", default-features = false }
+
+# The source of the standard kind has no feature `rawloader`; its
+# `cfg(feature = "rawloader")` lines stay known names (no warning).
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(feature, values("rawloader"))'] }
+
+# A workspace of its own (an empty table), so Cargo never joins it to the
+# workspace of the folder above.
+[workspace]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 16
+# A panic inside the decoder is caught and answered in words.
+panic = "unwind"
+
+# The decoder's demosaic is far too slow unoptimised: always optimise the
+# packages, also in `cargo build` / `cargo test`.
+[profile.dev.package."*"]
+opt-level = 3

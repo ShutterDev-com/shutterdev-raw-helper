@@ -1,0 +1,94 @@
+shutterdev-raw-helper - notice
+
+This folder holds shutterdev-raw-helper.exe, a separate program that reads
+camera RAW files for the ShutterDev program installed beside it. It is not
+part of that program: the program only starts it and talks to it.
+
+Inside the helper is the RAW decoder rawler (https://github.com/dnglab/dnglab)
+in two versions, 0.7.2 and 0.8.0, both unchanged, used under the GNU Lesser
+General Public License, version 2.1. The helper itself is under the same
+licence (LGPL-2.1-only); the full text is in the file RAW-HELPER-LICENSE.txt
+beside this one.
+
+The complete source of the helper and of rawler as used, its build
+instructions and the description of its interface are at
+https://shutterdev.com/memora-hdr/raw-helper - one tag per release, kept
+online for at least three years after the last copy was handed out. Beside
+every installer lies the source ZIP of exactly that helper
+(shutterdev-raw-helper-<version>-source.zip): the helper's files, rawler and
+every package it needs; it builds without internet.
+
+You may change the helper and use your own build instead of this one: in
+the program, Settings, part "RAW", choose "RAW helper: Own file" and pick
+your build. The program checks only the interface version, never a
+signature or a checksum. An update of the program replaces this built-in
+helper; your own file and that setting are kept.
+
+
+COPYRIGHT NOTICES OF RAWLER 0.7.2 AND RAWLER 0.8.0
+
+As they stand in rawler's source files (names written in plain letters).
+rawler's authors: Daniel Vogelbacher <daniel@chaospixel.com> and
+Pedro Corte-Real <pedro@pedrocr.net>.
+
+  Copyright 2021 Daniel Vogelbacher <daniel@chaospixel.com>
+  Copyright 2022 Daniel Vogelbacher <daniel@chaospixel.com>
+  Copyright 2023 Daniel Vogelbacher <daniel@chaospixel.com>
+  Copyright 2024 Daniel Vogelbacher <daniel@chaospixel.com>
+  Copyright 2025 Daniel Vogelbacher <daniel@chaospixel.com>
+  Copyright 2026 Daniel Vogelbacher <daniel@chaospixel.com> (rawler 0.8.0)
+  Copyright (C) 2022 Daniel Vogelbacher
+  (c) 2021 Daniel Vogelbacher
+  Copyright 2020 Alfred Gutierrez
+  (c) 2014 Andrew Baldwin
+
+Parts of rawler are rewrites or ports of librawspeed, dcraw and LibRaw:
+
+  Copyright 1997-2016 by Dave Coffin, dcoffin a cybercom o net
+  Copyright (C) 2009-2014 Klaus Post
+  Copyright (C) 2014-2015 Pedro Corte-Real
+  Copyright (C) 2017-2019 Roman Lebedev
+  Copyright (C) 2017 Roman Lebedev
+  Copyright (C) 2020 Roman Lebedev
+  Copyright (C) 2019 Robert Bridge
+  Copyright (C) 2017 Uwe Muessel
+  Copyright (C) 2017 Vasily Khoruzhick
+  Copyright (C) 2016 Alexey Danilchenko
+  Copyright (C) 2016 Alex Tutubalin
+  Copyright (C) 2022-2024 Alex Tutubalin, LibRaw LLC
+
+Some parts of rawler are under the MIT licence: the lossless JPEG encoder
+(src/ljpeg92.rs, originally lj92.c by Andrew Baldwin, ported to Rust by
+Daniel Vogelbacher), the reader of BMFF boxes (src/formats/bmff, by
+Alfred Gutierrez and Daniel Vogelbacher), the TIFF reader and writer
+(src/formats/tiff) and the list of tags (src/tags.rs). For them:
+
+  Permission is hereby granted, free of charge, to any person obtaining a
+  copy of this software and associated documentation files (the "Software"),
+  to deal in the Software without restriction, including without limitation
+  the rights to use, copy, modify, merge, publish, distribute, sublicense,
+  and/or sell copies of the Software, and to permit persons to whom the
+  Software is furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in
+  all copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+  FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+  IN THE SOFTWARE.
+
+The notices above stand in the source files of both versions (rawler 0.8.0
+added the one of 2026); the MIT parts are the same in both.
+
+This helper holds no other RAW decoder. (Its source has a build option
+that adds rawloader; a helper built with it comes with its own notice,
+NOTICE-WITH-RAWLOADER.txt, and its own source ZIP.)
+
+The licences of the other packages inside the helper (all MIT, Apache-2.0,
+BSD or Zlib) are listed in THIRD-PARTY-LICENSES.txt beside this file.
+
+ShutterDev - https://shutterdev.com

@@ -1,0 +1,46 @@
+# The licences the RAW helper's workspace may bring (Memora HDR row H40,
+# knowledge base LIC-TXT-05). Read by `cargo deny check licenses` in this
+# folder and by the test `crates\hdr-io\tests\licence_check.rs` of the
+# Memora HDR workspace beside it. The helper itself is LGPL-2.1-only; the
+# packages it uses carry MIT, Apache-2.0, BSD or Zlib, and rawler, the RAW
+# decoder, carries LGPL-2.1 (the reason this program is separate).
+
+[graph]
+targets = ["x86_64-pc-windows-msvc"]
+all-features = false
+
+[licenses]
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "Zlib",
+]
+confidence-threshold = 0.93
+exceptions = [
+    # Build time only, comes with serde (as in the Memora HDR workspace).
+    { crate = "unicode-ident", allow = ["Unicode-3.0"] },
+    # The RAW decoder; this program's own licence follows it. Both versions:
+    # 0.7.2 always, 0.8.0 with the build option `rawler08` (row H44).
+    { crate = "rawler", allow = ["LGPL-2.1"] },
+    # Row H44: the build option `rawloader` (off by default), the same licence.
+    { crate = "rawloader", allow = ["LGPL-2.1"] },
+]
+
+# Row H41b (point 7) of Memora HDR: KNOWN WEAK SPOTS in packages (RustSec
+# advisory list, `cargo deny check advisories` in this folder, run by Memora
+# HDR's installer\build-release.ps1). A package with a known weak spot stops
+# the release build; an exception needs a written reason here. Withdrawn
+# ("yanked") versions are warnings. Only the Windows build is judged ([graph]).
+[advisories]
+yanked = "warn"
+unmaintained = "all"
+ignore = [
+    # chrono 0.4.45: reported as no longer maintained (RUSTSEC-2026-0543), no
+    # repaired version. It comes with rawler 0.7.2 (dates of the camera data).
+    { id = "RUSTSEC-2026-0543", reason = "chrono comes with rawler 0.7.2, no repaired version exists; looked at again with every rawler update" },
+]
+
+[licenses.private]
+ignore = true

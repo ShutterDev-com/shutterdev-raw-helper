@@ -1,0 +1,19 @@
+# The settings of `cargo about` for the RAW helper (Memora HDR row H40,
+# knowledge base LIC-TXT-01). The licence file of Memora HDR,
+# THIRD-PARTY-LICENSES.txt, holds the helper's packages too; it is made by
+# `cargo run -p hdr-io --example make_licences` in the Memora HDR folder,
+# which runs cargo-about here with this file and
+# ..\docs\licences\about.hbs. `accepted` is the same set as deny.toml.
+accepted = [
+    "MIT",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "Zlib",
+    "Unicode-3.0",
+    "LGPL-2.1",
+]
+
+# The helper itself (publish = false) is not listed; its own licence is
+# its file LICENSE.
+private = { ignore = true }
